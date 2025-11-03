@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Tarih ve Zaman</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <p>get currentTime &#123;</p>
+    <p><span class="keyword">let</span> <span class="variable">year</span>: <span id="yil" class="deger year"></span></p>
+    <p><span class="keyword">let</span> <span class="variable">month</span>: <span id="ay" class="deger month"></span></p>
+    <p><span class="keyword">let</span> <span class="variable">day</span>: <span id="gun" class="deger day"></span></p>
+    <p><span class="keyword">let</span> <span class="variable">weekday</span>: <span id="haftaGunu" class="deger weekday"></span></p>
+    <p><span class="keyword">let</span> <span class="variable">weekNumber</span>: <span id="haftaNo" class="deger weekno"></span></p>
+    <p><span class="keyword">let</span> <span class="variable">hour</span>: <span id="saat" class="deger time"></span></p>
+    <p><span class="keyword">let</span> <span class="variable">minute</span>: <span id="dakika" class="deger time"></span></p>
+    <p><span class="keyword">let</span> <span class="variable">second</span>: <span id="saniye" class="deger time"></span></p>
+    <p><span class="variable">percent complete</span>: <span id="oran" class="deger percent"></span>%</p>
+    <p>&#125;</p>
+  </div>
+
+  <script>
+    function getWeekNumber(date) {
+      const tempDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+      const dayNum = tempDate.getUTCDay() || 7;
+      tempDate.setUTCDate(tempDate.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(tempDate.getUTCFullYear(), 0, 1));
+      return Math.ceil((((tempDate - yearStart) / 86400000) + 1) / 7);
+    }
+
+    function guncelleZaman() {
+      const simdi = new Date();
+      const yil = simdi.getFullYear();
+      const ayIndex = simdi.getMonth();
+      const gun = simdi.getDate();
+      const saat = simdi.getHours();
+      const dakika = simdi.getMinutes();
+      const saniye = simdi.getSeconds();
+      const haftaNo = getWeekNumber(simdi);
+
+      const ayIsimleri = ["January", "February", "March", "April", "May", "June",
+                          "July", "August", "September", "October", "November", "December"];
+      const haftaGunleri = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+      const ay = ayIsimleri[ayIndex];
+      const haftaGunu = haftaGunleri[simdi.getDay()];
+
+      const toplamSaniye = (saat * 3600) + (dakika * 60) + saniye;
+      const gunOrani = ((toplamSaniye / 86400) * 100).toFixed(2);
+
+      document.getElementById("yil").textContent = yil;
+      document.getElementById("ay").textContent = `'${ay}'`;
+      document.getElementById("gun").textContent = gun;
+      document.getElementById("haftaGunu").textContent = `'${haftaGunu}'`;
+      document.getElementById("haftaNo").textContent = haftaNo + "th week";
+      document.getElementById("saat").textContent = saat.toString().padStart(2, '0');
+      document.getElementById("dakika").textContent = dakika.toString().padStart(2, '0');
+      document.getElementById("saniye").textContent = saniye.toString().padStart(2, '0');
+      document.getElementById("oran").textContent = gunOrani;
+    }
+
+    setInterval(guncelleZaman, 1000);
+    guncelleZaman();
+  </script>
+</body>
+</html>

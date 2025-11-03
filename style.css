@@ -1,0 +1,49 @@
+body {
+    font-family: 'Fira Code', 'Courier New', monospace;
+    background-color: #1e1e2f;
+    color: #dcdcdc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  
+  
+  
+  h1 {
+    margin-bottom: 20px;
+    color: #00ffff;
+    font-size: 24px;
+    border-bottom: 1px solid #555;
+    padding-bottom: 10px;
+  }
+  
+  p {
+    font-size: 25px;
+    margin: 6px 0;
+    line-height: 1.6;
+  }
+  
+  /* Kod editörü havası için renkler */
+  .keyword {
+    color: #4fc3f7; /* Mavi - JS keyword'leri */
+    font-weight: bold;
+  }
+  
+  .variable {
+    color: #ff79c6; /* Pembe - değişken adları */
+  }
+  
+  .deger {
+    font-weight: bold;
+    padding-left: 6px;
+  }
+  
+  .year { color: #c2bc7f; }      /* mercan kırmızı */
+  .month { color: #c2bc7f; }     /* turuncu */
+  .day { color: #c2bc7f; }       /* koyu turuncu */
+  .weekday { color: #c2bc7f; }   /* mor */
+  .weekno { color: #c2bc7f; }    /* mavi */
+  .time { color: #c2bc7f; }      /* yeşilimsi mavi */
+  .percent { color: #c2bc7f; }   /* kırmızı */
